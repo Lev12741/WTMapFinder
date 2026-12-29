@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+build/
+dist/
+*.spec
+*.log
+/distance/codec/target/
+WTMapFinder.exe
+settings.json

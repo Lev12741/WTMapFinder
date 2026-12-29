@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WT Map Finder · War Thunder</title>
+<meta name="description" content="Дальномер по метке отряда для War Thunder. Windows x64 minimap rangefinder with automatic scale and terrain elevation.">
+<link rel="stylesheet" href="style.css">
+<script defer src="page.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 0v9m0 14v9M0 16h9m14 0h9"/></svg> WT Map Finder</a>
+<nav><a href="https://github.com/Lev12741/WTMapFinder">GitHub ↗</a><div class="languages"><a href="?lang=ru" lang="ru" hreflang="ru">RU</a><a href="?lang=en" lang="en" hreflang="en">EN</a></div></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<small>WAR THUNDER &nbsp; / &nbsp; WINDOWS X64 &nbsp; / &nbsp; V1.3</small>
+<h1 data-en="Range to your squad marker">Дальность до метки отряда</h1>
+<p data-en="Place a yellow marker and press T. The app reads the grid scale and shows range, bearing and the elevation difference when terrain is available.">Поставьте жёлтую метку и нажмите T. Программа сама прочитает размер клетки и покажет дальность, азимут и перепад высот, если рельеф доступен.</p>
+<a class="download" href="https://github.com/Lev12741/WTMapFinder/releases/latest/download/WTMapFinder.exe"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span data-en="Download WTMapFinder.exe">Скачать WTMapFinder.exe</span></a>
+<p class="hint" data-en="Windows x64 · 99.3 MiB · Russian app interface">Windows x64 · 99,3 МиБ · Интерфейс на русском</p>
+</div>
+<figure><div class="map"><img src="window.png" alt="War Thunder · Northern India"></div>
+<img class="overlay" src="overlay.png" alt="1383 m / +93 m / 104.3°"></figure>
+</section>
+<section class="guide">
+<small>01 &nbsp; / &nbsp; <span data-en="QUICK START">БЫСТРЫЙ СТАРТ</span></small>
+<h2 data-en="Your first measurement">Первый замер</h2>
+<ol>
+<li><h3 data-en="Run the EXE">Запустите EXE</h3><p data-en="The app opens with a sample. You only need the EXE. The app reads terrain data from your game installation.">Откроется встроенный пример. Для запуска достаточно одного EXE. Данные рельефа берутся из установленной игры.</p></li>
+<li><h3 data-en="Set up the minimap">Настройте карту</h3><p data-en="Use fullscreen window mode, a 133% tactical map and metric units. Keep north up and the minimap at the bottom right of your primary display.">Выберите полноэкранное окно, карту 133 % и метры. Оставьте север наверху, миникарту справа внизу основного экрана.</p></li>
+<li><h3 data-en="Place a marker">Поставьте метку</h3><p data-en="Bind the yellow squad marker in the game. Minimize the app and press T in battle after placing the marker. The overlay lasts 11 seconds.">Назначьте кнопку для жёлтой метки отряда в игре. Сверните дальномер и нажмите T в бою после установки метки. Панель появится на 11 секунд.</p></li>
+</ol>
+<a class="guideLink" data-en="Full guide, controls and display settings →" href="https://github.com/Lev12741/WTMapFinder/blob/main/README.md">Подробная инструкция, клавиши и разрешения →</a>
+</section>
+<section class="demo">
+<div>
+<small>02 &nbsp; / &nbsp; <span data-en="TERRAIN">РЕЛЬЕФ</span></small>
+<h2 data-en="What does elevation change?">Что меняет высота?</h2>
+<p data-en="The app matches the minimap to a game level, then looks up the ground height at your vehicle and marker in the local HM2 grid. A positive difference means the marker is higher.">Программа сопоставляет миникарту с локацией и находит в локальной сетке HM2 высоту земли под танком и у метки. Плюс означает, что метка выше.</p>
+<p data-en="Horizontal distance and elevation difference form a right triangle. Move the sliders to see the straight-line range. Bridges, buildings and ballistics are outside this calculation.">Горизонтальная дальность и перепад высот образуют катеты прямоугольного треугольника. Подвигайте ползунки, чтобы увидеть длину гипотенузы. Мосты, здания и баллистика не учитываются.</p>
+</div>
+<div class="calculator">
+<div class="row"><label for="distance" data-en="Horizontal range">По карте</label><output id="flat" for="distance">1380 м</output></div>
+<input id="distance" type="range" min="50" max="3000" step="1" value="1380">
+<div class="row"><label for="height" data-en="Elevation difference">Перепад высот</label><output id="delta" for="height">+93 м</output></div>
+<input id="height" type="range" min="-300" max="300" step="1" value="93">
+<div class="result"><div><span data-en="Straight-line range">По прямой</span><br><code id="formula">√(1380² + 93²)</code></div><output for="distance height" id="range">1383 м</output></div>
+</div>
+</section>
+<section class="about">
+<small>03 &nbsp; / &nbsp; <span data-en="CREDITS">ИСТОЧНИКИ</span></small>
+<h2 data-en="Built on Yonisen’s rangefinder">На основе дальномера Yonisen</h2>
+<p data-en="The original tool asked you to enter the grid scale on each new map. WT Map Finder reads the number above the scale bar on every measurement and checks it against the grid. If the number is obscured, use Ctrl+N to calibrate manually. If terrain cannot be identified, the app still shows horizontal range.">В оригинале на каждой новой карте нужно было вводить масштаб. Теперь дальномер при каждом замере читает число над линейкой и сверяет её длину с сеткой. Если цифры перекрыты, нажмите Ctrl+N для ручного ввода. Если рельеф определить не удалось, останется расстояние по карте.</p>
+<div class="links"><a href="https://github.com/Yonisen/WarThunder_Map_Marker_Finder">Yonisen ↗</a><a href="https://github.com/ShioUmiusi/WT-MAP-ANALYZE">WT-MAP-ANALYZE ↗</a><a href="https://github.com/gszabi99/War-Thunder-Datamine">War Thunder Datamine ↗</a><a href="https://crates.io/crates/oozextract/0.5.8">oozextract ↗</a></div>
+</section>
+</main>
+<footer class="wrap bar"><span data-en="Independent community project. Unaffiliated with Gaijin Entertainment.">Независимый проект сообщества. Не связан с Gaijin Entertainment.</span><a href="https://github.com/Lev12741/WTMapFinder/issues" data-en="Report a bug ↗">Сообщить об ошибке ↗</a></footer>
+</body></html>
